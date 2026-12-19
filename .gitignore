@@ -1,0 +1,27 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+uploads/
+src/ExecDesk.Api/wwwroot/*
+!src/ExecDesk.Api/wwwroot/.gitkeep
+
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs & OS
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

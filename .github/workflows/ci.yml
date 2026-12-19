@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  backend-tests:
+    name: .NET 10 Build & Security Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore ExecDesk.sln
+      - name: Test
+        run: dotnet test ExecDesk.sln --no-restore --nologo
+
+  frontend-build:
+    name: React + TypeScript Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/execdesk-web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: src/execdesk-web/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Type-check & build (API mode)
+        run: npm run build
+      - name: Build GitHub Pages demo bundle
+        run: npm run build:pages

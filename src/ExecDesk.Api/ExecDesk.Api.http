@@ -1,0 +1,6 @@
+@ExecDesk.Api_HostAddress = http://localhost:5109
+
+GET {{ExecDesk.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

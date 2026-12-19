@@ -1,0 +1,29 @@
+{
+  "name": "ExecDesk (.NET 10 + React)",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:10.0",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "forwardPorts": [5080, 5173],
+  "portsAttributes": {
+    "5080": {
+      "label": "ExecDesk ASP.NET Core API",
+      "onAutoForward": "silent"
+    },
+    "5173": {
+      "label": "ExecDesk Web UI",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "postCreateCommand": "dotnet restore ExecDesk.sln && npm --prefix src/execdesk-web install",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "dbaeumer.vscode-eslint"
+      ]
+    }
+  }
+}
