@@ -1,56 +1,56 @@
 :root {
-  /* Palette — UK Civic Editorial */
-  --bg-canvas: #f7f6f3;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f1efe9;
-  --bg-hover: #eceae3;
-  --bg-navy: #132238;
-  --bg-navy-elevated: #1c3150;
+  /* Modern British Civic Stationery Palette */
+  --bg-canvas: #f5f2eb;
+  --bg-surface: #fdfcfa;
+  --bg-subtle: #ede8dd;
+  --bg-hover: #f2ede3;
+  --bg-demo-bar: #20242a;
 
-  --border-hairline: #e4e2dc;
-  --border-strong: #cfccc4;
+  --border-hairline: #e3ddd0;
+  --border-strong: #cdc4b4;
 
-  --text-primary: #141c27;
-  --text-secondary: #4a5568;
-  --text-muted: #647082;
-  --text-inverse: #f8fafc;
-  --text-inverse-muted: #cbd5e1;
+  --text-primary: #1b1f24;
+  --text-secondary: #524e48;
+  --text-muted: #7a746a;
+  --text-inverse: #f7f5f0;
+  --text-inverse-muted: #b8b3a8;
 
-  /* Semantic Accents */
-  --accent-teal: #1a565e;
-  --accent-teal-hover: #134147;
-  --accent-teal-soft: #e6f0f1;
+  /* Signature Civic Accents */
+  --accent-forest: #1b4332;
+  --accent-forest-hover: #133124;
+  --accent-forest-soft: #e9f1ec;
+  --accent-forest-border: #bdd2c5;
 
-  --status-green: #166534;
-  --status-green-soft: #e8f5ec;
+  --accent-burgundy: #7f1d2b;
+  --accent-burgundy-soft: #faf0f1;
+  --accent-burgundy-border: #e5c2c7;
 
-  --status-amber: #9a4a09;
-  --status-amber-soft: #fef3e2;
+  --accent-ochre: #9a5b13;
+  --accent-ochre-soft: #fdf5e6;
+  --accent-ochre-border: #ebd4ad;
 
-  --status-red: #991b1b;
-  --status-red-soft: #fbeaea;
-
-  --status-slate: #334155;
-  --status-slate-soft: #eef2f6;
+  --accent-sage: #245b43;
+  --accent-sage-soft: #ebf4ef;
+  --accent-sage-border: #c1dbcd;
 
   /* Typography */
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Radii & Shadows */
+  --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-lg: 12px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 1px 2px rgba(19, 34, 56, 0.05);
-  --shadow-md: 0 4px 12px rgba(19, 34, 56, 0.06), 0 1px 3px rgba(19, 34, 56, 0.04);
-  --shadow-lg: 0 16px 40px rgba(19, 34, 56, 0.14);
+  --shadow-paper: 0 1px 3px rgba(27, 31, 36, 0.04), 0 6px 20px rgba(27, 31, 36, 0.03);
+  --shadow-modal: 0 24px 60px rgba(27, 31, 36, 0.18);
 
   /* Layout */
-  --topbar-height: 64px;
-  --sidebar-width: 256px;
+  --container-max: 1180px;
+  --demo-bar-height: 40px;
 
-  /* Transitions */
-  --transition-fast: 140ms ease;
+  --transition-fast: 150ms ease;
 }

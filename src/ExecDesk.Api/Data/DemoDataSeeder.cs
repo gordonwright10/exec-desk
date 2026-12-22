@@ -171,7 +171,7 @@ public static class DemoDataSeeder
                     FromEmail = "ceo.office@northshire.gov.uk",
                     ToEmail = "eleanor.hughes.mp@parliament.example",
                     Subject = "RE: MP Enquiry: Pothole Repair Backlog & A47 Junction Safety [ED-2026-0041]",
-                    Body = "Dear Ms Hughes,\n\nThank you for your letter regarding the A47 Mill Lane junction and highway defect repairs across Northshire North.\n\n[Draft ready — review and insert collated Highways & Finance figures below before sending.]\n\nYours sincerely,\n\nJane Sterling\nChief Executive\nNorthshire Council",
+                    Body = "Dear Ms Hughes,\n\nThank you for your letter regarding the A47 Mill Lane junction and highway defect repairs across Northshire North.\n\n[Draft ready — click the Insert buttons above to add Sarah or Priya’s notes before sending.]\n\nYours sincerely,\n\nJane Sterling\nChief Executive\nNorthshire Council",
                     Status = DraftStatus.Editing,
                     DraftedByUserId = "claire-bennett",
                     UpdatedAtUtc = now.AddHours(-4)

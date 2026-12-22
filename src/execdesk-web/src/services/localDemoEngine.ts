@@ -265,7 +265,7 @@ function createSeedStore(): DemoStore {
         fromEmail: 'ceo.office@northshire.gov.uk',
         toEmail: 'eleanor.hughes.mp@parliament.example',
         subject: 'RE: MP Enquiry: Pothole Repair Backlog & A47 Junction Safety [ED-2026-0041]',
-        body: 'Dear Ms Hughes,\n\nThank you for your letter regarding the A47 Mill Lane junction and highway defect repairs across Northshire North.\n\n[Draft ready — click "Insert into Draft" on collated responses below before sending.]\n\nYours sincerely,\n\nJane Sterling\nChief Executive\nNorthshire Council',
+        body: 'Dear Ms Hughes,\n\nThank you for your letter regarding the A47 Mill Lane junction and highway defect repairs across Northshire North.\n\n[Draft ready — click the Insert buttons above to add Sarah or Priya’s notes before sending.]\n\nYours sincerely,\n\nJane Sterling\nChief Executive\nNorthshire Council',
         status: 'Editing',
         draftedByUserId: 'claire-bennett',
         updatedAtUtc: isoHoursAgo(4),

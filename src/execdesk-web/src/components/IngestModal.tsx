@@ -14,7 +14,7 @@ interface Props {
 const SAMPLE_EML = `From: Cllr Margaret Shaw <margaret.shaw@northshire.gov.uk>
 To: ceo.office@northshire.gov.uk
 Subject: Urgent Resident Enquiry: Flood Defences at Riverside Terrace
-Date: Sat, 19 Dec 2026 10:15:00 +0000
+Date: Tue, 22 Dec 2026 09:15:00 +0000
 Message-ID: <sample-riverside-2026@northshire.gov.uk>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -45,23 +45,27 @@ export const IngestModal: React.FC<Props> = ({
   const mailboxOptions = users.flatMap((u) => {
     if (currentUser.role === 'PA') {
       return u.sharedMailboxEmail
-        ? [{ label: `${u.sharedMailboxEmail} (${u.fullName}'s Shared Office Mailbox → Office)`, value: u.sharedMailboxEmail, ownerId: u.id, isPrivate: false }]
+        ? [
+            {
+              label: `${u.sharedMailboxEmail} (${u.fullName}'s Office → Shared with PA)`,
+              value: u.sharedMailboxEmail,
+              ownerId: u.id,
+            },
+          ]
         : [];
     }
     const opts = [];
     if (u.id === currentUser.id) {
       opts.push({
-        label: `${u.personalEmail} (Your Personal Mailbox → defaults Private)`,
+        label: `${u.personalEmail} (Personal → defaults Private)`,
         value: u.personalEmail,
         ownerId: u.id,
-        isPrivate: true,
       });
       if (u.sharedMailboxEmail) {
         opts.push({
-          label: `${u.sharedMailboxEmail} (Shared Office Mailbox → defaults Office)`,
+          label: `${u.sharedMailboxEmail} (Office → shared with PA)`,
           value: u.sharedMailboxEmail,
           ownerId: u.id,
-          isPrivate: false,
         });
       }
     }
@@ -73,9 +77,9 @@ export const IngestModal: React.FC<Props> = ({
   );
   const [senderName, setSenderName] = useState('Local Government Association');
   const [senderEmail, setSenderEmail] = useState('briefings@lga.example');
-  const [subject, setSubject] = useState('Follow-up: Winter Resilience & Emergency Planning Readiness');
+  const [subject, setSubject] = useState('Winter Resilience & Emergency Planning Roundtable');
   const [body, setBody] = useState(
-    'Dear Chief Executive,\n\nAhead of the upcoming Met Office seasonal briefing, please confirm whether Northshire Council wishes to nominate a senior officer for the regional resilience roundtable.\n\nKind regards,\nLGA Policy Team'
+    'Dear Chief Executive,\n\nAhead of the upcoming seasonal briefing, please confirm whether Northshire Council wishes to nominate a senior officer for the regional resilience roundtable.\n\nKind regards,\nLGA Policy Team'
   );
 
   const [emlVisibility, setEmlVisibility] = useState<VisibilityLevel>(
@@ -111,7 +115,7 @@ export const IngestModal: React.FC<Props> = ({
       });
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to log forwarded email.');
+      setError(err instanceof Error ? err.message : 'Unable to log email.');
     } finally {
       setBusy(false);
     }
@@ -120,7 +124,7 @@ export const IngestModal: React.FC<Props> = ({
   const handleEmlSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedFile) {
-      setError('Please choose an .eml file first.');
+      setError('Please select an .eml file first.');
       return;
     }
     setError(null);
@@ -129,7 +133,7 @@ export const IngestModal: React.FC<Props> = ({
       await onUploadEml(selectedFile, emlVisibility);
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to parse .eml file.');
+      setError(err instanceof Error ? err.message : 'Unable to parse .eml file.');
     } finally {
       setBusy(false);
     }
@@ -140,48 +144,42 @@ export const IngestModal: React.FC<Props> = ({
       <div className="modal-dialog">
         <div className="modal-header">
           <div>
-            <h2 className="modal-title" id="ingest-modal-title">
-              Log Incoming Correspondence
-            </h2>
-            <div className="form-hint">
-              Push-only intake: zero mailbox read access, zero Outlook add-ins required.
-            </div>
+            <h2 className="modal-title" id="ingest-modal-title">Log an Email</h2>
+            <p className="form-hint" style={{ margin: '4px 0 0' }}>
+              ExecDesk never reads your mailbox automatically. Emails only enter when you choose to send them here.
+            </p>
           </div>
-          <button type="button" className="btn btn-ghost" onClick={onClose} aria-label="Close dialog">
+          <button type="button" className="btn btn-text" onClick={onClose} aria-label="Close">
             <X size={18} />
           </button>
         </div>
 
         <div className="modal-body">
-          <div className="tabs" style={{ marginBottom: 16 }}>
+          <div className="modal-tabs">
             <button
               type="button"
               id="tab-ingest-forward"
-              className={`tab-btn ${tab === 'forward' ? 'active' : ''}`}
+              className={`modal-tab ${tab === 'forward' ? 'active' : ''}`}
               onClick={() => setTab('forward')}
             >
-              <Forward size={14} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />
-              Simulate Forward to Hub
+              <Forward size={14} /> Forward from Outlook
             </button>
             <button
               type="button"
               id="tab-ingest-eml"
-              className={`tab-btn ${tab === 'eml' ? 'active' : ''}`}
+              className={`modal-tab ${tab === 'eml' ? 'active' : ''}`}
               onClick={() => setTab('eml')}
             >
-              <UploadCloud size={14} style={{ verticalAlign: 'text-bottom', marginRight: 6 }} />
-              Upload .eml File
+              <UploadCloud size={14} /> Upload .eml File
             </button>
           </div>
 
-          {error && <div className="private-notice-banner">{error}</div>}
+          {error && <div className="notice-burgundy">{error}</div>}
 
           {tab === 'forward' ? (
             <form id="forward-form" onSubmit={handleForwardSubmit}>
               <div className="form-group">
-                <label className="form-label" htmlFor="fwd-mailbox">
-                  Forwarded from Mailbox
-                </label>
+                <label className="form-label" htmlFor="fwd-mailbox">Forwarded from</label>
                 <select
                   id="fwd-mailbox"
                   className="form-select"
@@ -189,19 +187,17 @@ export const IngestModal: React.FC<Props> = ({
                   onChange={(e) => setSelectedMailbox(e.target.value)}
                 >
                   {mailboxOptions.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
+                    <option key={opt.value} value={opt.value}>{opt.label}</option>
                   ))}
                 </select>
                 <span className="form-hint">
-                  Fail-closed rule: forwarding from a personal address defaults strictly to <strong>Private</strong>; forwarding from a shared mailbox defaults to <strong>Office</strong>.
+                  Personal forwards always default to <strong>Private</strong> until you decide to share them.
                 </span>
               </div>
 
               <div className="form-row-2">
                 <div className="form-group">
-                  <label className="form-label" htmlFor="fwd-sender-name">Original Sender Name</label>
+                  <label className="form-label" htmlFor="fwd-sender-name">Sender name</label>
                   <input
                     id="fwd-sender-name"
                     className="form-input"
@@ -211,7 +207,7 @@ export const IngestModal: React.FC<Props> = ({
                   />
                 </div>
                 <div className="form-group">
-                  <label className="form-label" htmlFor="fwd-sender-email">Original Sender Email</label>
+                  <label className="form-label" htmlFor="fwd-sender-email">Sender email</label>
                   <input
                     id="fwd-sender-email"
                     type="email"
@@ -234,8 +230,8 @@ export const IngestModal: React.FC<Props> = ({
                 />
               </div>
 
-              <div className="form-group">
-                <label className="form-label" htmlFor="fwd-body">Email Body</label>
+              <div className="form-group" style={{ marginBottom: 0 }}>
+                <label className="form-label" htmlFor="fwd-body">Message</label>
                 <textarea
                   id="fwd-body"
                   className="form-textarea"
@@ -249,9 +245,9 @@ export const IngestModal: React.FC<Props> = ({
           ) : (
             <form id="eml-form" onSubmit={handleEmlSubmit}>
               <div className="dropzone">
-                <UploadCloud size={28} color="#1A565E" />
-                <p style={{ margin: '8px 0 10px', fontWeight: 600 }}>
-                  {selectedFile ? selectedFile.name : 'Select an .eml file exported from Outlook'}
+                <UploadCloud size={26} color="#1b4332" />
+                <p style={{ margin: '8px 0 12px', fontWeight: 600 }}>
+                  {selectedFile ? selectedFile.name : 'Choose an .eml file exported from Outlook'}
                 </p>
                 <input
                   ref={fileRef}
@@ -266,38 +262,42 @@ export const IngestModal: React.FC<Props> = ({
                     className="btn btn-secondary btn-sm"
                     onClick={() => fileRef.current?.click()}
                   >
-                    Choose .eml File
+                    Browse Computer
                   </button>
                   <button
                     type="button"
-                    className="btn btn-ghost btn-sm"
+                    className="btn btn-text btn-sm"
                     onClick={handleDownloadSample}
                   >
-                    <Download size={14} /> Download Sample .eml
+                    <Download size={13} /> Download sample .eml
                   </button>
                 </div>
               </div>
 
               {currentUser.role !== 'PA' ? (
-                <div className="form-group" style={{ marginTop: 14 }}>
-                  <label className="form-label" htmlFor="eml-vis">Initial Visibility</label>
-                  <select
-                    id="eml-vis"
-                    className="form-select"
-                    value={emlVisibility}
-                    onChange={(e) => setEmlVisibility(e.target.value as VisibilityLevel)}
-                  >
-                    <option value="Private">Private (Officer Only — hidden from PAs)</option>
-                    <option value="Office">Office / Delegated (Officer + PA)</option>
-                  </select>
-                </div>
-              ) : (
-                <div className="context-banner" style={{ marginTop: 14, marginBottom: 0 }}>
-                  <div className="context-banner-left">
-                    <Lock size={14} />
-                    <span>Uploaded items from a PA account are logged to the Office queue.</span>
+                <div className="form-group" style={{ marginTop: 16, marginBottom: 0 }}>
+                  <span className="form-label">Initial visibility</span>
+                  <div className="segmented">
+                    <button
+                      type="button"
+                      className={emlVisibility === 'Office' ? 'active' : ''}
+                      onClick={() => setEmlVisibility('Office')}
+                    >
+                      Shared with PA
+                    </button>
+                    <button
+                      type="button"
+                      className={emlVisibility === 'Private' ? 'active burgundy' : ''}
+                      onClick={() => setEmlVisibility('Private')}
+                    >
+                      <Lock size={12} /> Private (Only Me)
+                    </button>
                   </div>
                 </div>
+              ) : (
+                <p className="form-hint" style={{ marginTop: 14, marginBottom: 0 }}>
+                  Emails uploaded by a PA enter the shared office queue automatically.
+                </p>
               )}
             </form>
           )}
@@ -314,7 +314,7 @@ export const IngestModal: React.FC<Props> = ({
             className="btn btn-primary"
             disabled={busy}
           >
-            {busy ? 'Logging…' : tab === 'forward' ? 'Log to Triage Queue' : 'Parse & Log .eml'}
+            {busy ? 'Logging…' : 'Log Email'}
           </button>
         </div>
       </div>
